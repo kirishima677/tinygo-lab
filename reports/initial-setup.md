@@ -151,3 +151,7 @@ pico、pico2（ARM Cortex-M33）、esp32s3-generic、esp32c3-generic、arduino�
 3. Pico 2でLED/UARTを配線・電源確認後に実機検証する。
 4. Cardputer-Advの基板リビジョン、SRAM/PSRAMと専用デバイス制御を照合する。
 5. 実行時間・メモリ・電力の反復測定を別レポートとして追加する。
+
+## 後続調査
+
+[LLVM版比較とDWARF切り分け](compiler/llvm-compatibility.md)を追加した。導入済みLLVM 22.1.8でbitcode往復変換に成功。リンク前.oは両版のDWARF検査に成功し、リンク済みELFの失敗は両版で再現した。当初の結果は履歴として保持する。

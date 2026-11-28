@@ -16,13 +16,16 @@ READELF ?= llvm-readelf
 LLC ?= llc
 OPT_TOOL ?= opt
 LLVM_DIS ?= llvm-dis
+LLVM_AS ?= llvm-as
+DWARFDUMP ?= llvm-dwarfdump
+LLVM_BIN ?=
 OUT ?= build/$(patsubst ./%,%,$(PKG))/$(if $(TARGET),$(TARGET),host)/O$(OPT)/gc-$(if $(GC),$(GC),default)_scheduler-$(if $(SCHEDULER),$(SCHEDULER),default)_panic-$(if $(PANIC),$(PANIC),default)
 EXT := $(if $(filter wasm wasip1 wasip2 wasi wasm-unknown,$(TARGET)),wasm,$(if $(TARGET),elf,macho))
 BIN = $(OUT)/main.$(EXT)
-export TARGET OPT PKG GC SCHEDULER PANIC TINYGO GO CLANG OBJDUMP NM SIZE READELF LLC OPT_TOOL LLVM_DIS
-.PHONY: help doctor targets info build run test ir bitcode asm disasm symbols size sections headers allocs compare-opt metrics all flash monitor clean output-path FORCE
+export TARGET OPT PKG GC SCHEDULER PANIC TINYGO GO CLANG OBJDUMP NM SIZE READELF LLC OPT_TOOL LLVM_DIS LLVM_AS DWARFDUMP LLVM_BIN
+.PHONY: help doctor targets info build run test ir bitcode asm disasm symbols size sections headers allocs compare-opt metrics all flash monitor clean output-path roundtrip verify-debug FORCE
 help:
-	@echo 'make doctor targets info build run test ir bitcode asm disasm symbols size sections headers allocs compare-opt metrics all clean'
+	@echo 'make doctor targets info build run test ir bitcode asm disasm symbols size sections headers allocs compare-opt metrics roundtrip verify-debug all clean'
 	@echo 'Variables: TARGET (empty=host), OPT=2, PKG=./examples/02-arithmetic, GC, SCHEDULER, PANIC, OUT and tool overrides'
 	@echo 'flash requires CONFIRM_FLASH=yes; monitor requires TARGET. all never flashes.'
 doctor:
@@ -79,3 +82,9 @@ FORCE:
 
 output-path:
 	@printf '%s\n' "$(BIN)"
+
+# Explicit diagnostics: failures remain failures and are not part of all.
+roundtrip: bitcode
+	@source scripts/common.sh; dis=$$(find_tool "$(LLVM_DIS)"); as=$$(find_tool "$(LLVM_AS)"); { echo "decoder: $$dis"; "$$dis" --version; echo "assembler: $$as"; "$$as" --version; } > "$(OUT)/roundtrip-tools.txt"; "$$dis" "$(OUT)/main.bc" -o "$(OUT)/roundtrip.ll.tmp" && mv "$(OUT)/roundtrip.ll.tmp" "$(OUT)/roundtrip.ll" && "$$as" "$(OUT)/roundtrip.ll" -o "$(OUT)/roundtrip.bc.tmp" && mv "$(OUT)/roundtrip.bc.tmp" "$(OUT)/roundtrip.bc"
+verify-debug: build
+	@source scripts/common.sh; tool=$$(find_tool "$(DWARFDUMP)"); { echo "tool: $$tool"; "$$tool" --version; } > "$(OUT)/dwarf-tools.txt"; "$$tool" --verify "$(BIN)" > "$(OUT)/dwarf-verify.log" 2>&1

@@ -27,3 +27,16 @@ clang -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk -O2 benc
 ```
 
 システム全体のSDK設定は変更していない。他環境では利用可能なSDKとリンカの対応を確認する。
+
+## LLVM選択と追加診断
+
+解析用LLVMは、ツール変数の明示パス、LLVM_BIN、TinyGo内部LLVMと同じメジャー版の導入済みHomebrew LLVM、PATH、通常のHomebrew LLVMの順で選ぶ（メジャー版の優先はllvm-*、llc、optのみ）。Clangは従来通りPATHの選択を維持する。LLVM_BINを指定したのに必要なツールがなければ、別の版へ黙って切替えず失敗する。
+
+```bash
+make roundtrip TARGET=pico2
+make verify-debug TARGET=pico2
+# 任意の既存LLVMへ明示固定して比較する
+LLVM_BIN="$(brew --prefix llvm@22)/bin" make roundtrip TARGET=pico2
+```
+
+roundtripは変換の正常終了を調べ、バイト一致や実行時の同値性までは保証しない。verify-debugは不正なDWARFを検出すれば非ゼロを返す。どちらもallに含めず明示的に実行する。[版比較の実測結果](../reports/compiler/llvm-compatibility.md)を参照。

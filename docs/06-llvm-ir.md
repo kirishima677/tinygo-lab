@@ -42,3 +42,7 @@ llc -filetype=asm build/main-opt.ll -o build/main.s
 
 LLVM 22.1.4製bitcodeを外部LLVM 23.1.6のllvm-disで読むことは成功したが、そのテキストをllvm-asで再構築するとsummary内のllvm.returnaddress参照が未定義というエラーになった。これは今回の完全なround tripのFAILで、bitcode生成自体の失敗ではない。summaryを削って成功したように記録せず、対応版のLLVMで再検証する。
 TinyGoの.llに対する外部optのO1パスは実行できた。正常終了から意味の同値性やTinyGo通常ビルドとの一致までは保証しない。
+
+## bitcode往復変換の追試
+
+`make roundtrip TARGET=pico2`は選択ツールと版をroundtrip-tools.txtに保存する。LLVM 22.1.8では成功、23.1.6では失敗した。元の.llのassembleは両版で成功しており、全IR処理が非互換という結果ではない。[版比較](../reports/compiler/llvm-compatibility.md)と[選択方法](02-development-environment.md#llvm選択と追加診断)を参照。

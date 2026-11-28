@@ -44,3 +44,7 @@ llcによる.sは外部LLVMの再処理であり、リンク後の実コード�
 不足ツールと失敗は[初期報告](reports/initial-setup.md)に記載。allは実機書込みを行わない。flashは明示的なCONFIRM_FLASH=yesを必要とする。
 
 参照: [TinyGo公式](https://tinygo.org/docs/)、[LLVM公式](https://llvm.org/docs/)、[資料一覧](docs/references.md)。
+
+## LLVM追加診断
+
+`make roundtrip TARGET=pico2`でbitcode往復変換、`make verify-debug TARGET=pico2`でDWARFを検査できる。解析用LLVMは導入済みの同じメジャー版を優先し、LLVM_BINで明示固定できる。詳細は[LLVM選択](docs/02-development-environment.md#llvm選択と追加診断)と[版比較レポート](reports/compiler/llvm-compatibility.md)を参照。

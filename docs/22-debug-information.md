@@ -16,3 +16,7 @@ llvm-objdump -d -S -l build/main.elf
 ## 今回確認した制約
 
 Pico 2のリンク済みELFに対する外部LLVM 23のllvm-dwarfdump --verifyは、DIE範囲の包含と重複エラーで失敗した。ELFのビルドとソース付き逆アセンブルの成功とは別の検証項目である。デバッグ情報の完全性をPASSとはしない。原因が生成側・リンク時DCE・検査版差のどれかは未確定。
+
+## DWARF検査の追試
+
+`make verify-debug TARGET=pico2`は検査ログをdwarf-verify.log、選択版をdwarf-tools.txtへ保存する。LLVM 22/23の双方、TinyGoのO0/O2双方で範囲エラーを再現した。Clang単体オブジェクトは両版で検査成功。[比較レポート](../reports/compiler/llvm-compatibility.md)に記録している。版を合わせるだけでは解消せず、生成・リンク処理の切分けが残る。

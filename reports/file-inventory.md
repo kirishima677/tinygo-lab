@@ -1,6 +1,6 @@
 # ファイル一覧
 
-初期構築後の管理対象候補: 161ファイル（既存.gitignoreを含む）。buildと.gitは除外。
+現在の管理対象候補: 163ファイル（追加調査を含む）。buildと.gitは除外。
 
 - [.editorconfig](../.editorconfig)
 - [.gitignore](../.gitignore)
@@ -145,6 +145,7 @@
 - [reports/benchmarks/initial-optimization.md](../reports/benchmarks/initial-optimization.md)
 - [reports/compiler/README.md](../reports/compiler/README.md)
 - [reports/compiler/initial-analysis.md](../reports/compiler/initial-analysis.md)
+- [reports/compiler/llvm-compatibility.md](../reports/compiler/llvm-compatibility.md)
 - [reports/environment/README.md](../reports/environment/README.md)
 - [reports/environment/initial-environment.md](../reports/environment/initial-environment.md)
 - [reports/file-inventory.md](../reports/file-inventory.md)
@@ -159,6 +160,7 @@
 - [scripts/compare-opt.sh](../scripts/compare-opt.sh)
 - [scripts/disassemble.sh](../scripts/disassemble.sh)
 - [scripts/doctor.sh](../scripts/doctor.sh)
+- [scripts/test-tool-resolution.sh](../scripts/test-tool-resolution.sh)
 - [targets/README.md](../targets/README.md)
 - [templates/benchmark.md](../templates/benchmark.md)
 - [templates/experiment.md](../templates/experiment.md)

@@ -29,3 +29,7 @@ O0/1/2/s/zについてビルド、IR、bitcode、外部llcの.s、逆アセン�
 生データはbuild/validationおよびbuild/examples/02-arithmetic/pico2以下。buildはGit管理しないため、本報告には再現コマンドと重要な結果だけを残す。
 
 [初期構築](../initial-setup.md) / [LLVM IR](../../docs/06-llvm-ir.md) / [ELF](../../docs/08-elf-analysis.md)
+
+## 後続調査
+
+[LLVM版比較とDWARF切り分け](llvm-compatibility.md)を追加した。導入済みLLVM 22.1.8でbitcode往復変換に成功。リンク前.oは両版のDWARF検査に成功し、リンク済みELFの失敗は両版で再現した。当初の結果は履歴として保持する。
