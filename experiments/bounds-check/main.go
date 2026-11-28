@@ -1,6 +1,7 @@
 package main
 
 var input = [4]int{1, 2, 3, 4}
+var other = [8]int{5, 6, 7, 8, 9, 10, 11, 12}
 
 //go:noinline
 func fixed(a *[4]int, i int) int { return a[i] }
@@ -48,5 +49,8 @@ func pairedChecked(a, b []int) int {
 }
 
 func main() {
-	println(fixed(&input, 2), index(input[:], 2), indexed(input[:]), ranged(input[:]), paired(input[:], input[:]), pairedChecked(input[:], input[:]))
+	i, n, m := runtimeInputs()
+	// Slice creation is independently checked in main; inspect each callee separately.
+	a, b := input[:n%5], other[:m%9]
+	println(fixed(&input, i), index(a, i), indexed(a), ranged(a), paired(a, b), pairedChecked(a, b))
 }

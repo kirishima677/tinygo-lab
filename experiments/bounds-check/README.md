@@ -8,5 +8,8 @@ make all PKG=./experiments/bounds-check
 ```
 
 評価: 各設定のIR・シンボル・逆アセンブリ・サイズを対応付ける。関数が消失していればインライン化と定数伝播を区別し、ソース行数で性能を判断しない。
-メモリ配置のクロスビルドは実測値を出力しない。実行していないサイズはIRのdata layoutと定数からの解析として記録する。
 [実験テンプレート](../../templates/experiment.md)に条件と生データの場所を記録する。初期結果は[検証報告](../../reports/initial-setup.md)を参照。
+
+添字と長さはvolatile/atomicで読み、定数化を抑える。既定出力は`3 3 6 6 24 -1`。不正な添字や短い第2スライスを指定するとpanicになり得る。
+
+[観測結果と考察](../../reports/compiler/bounds-check.md) / [主要実験一覧](../../reports/compiler/learning-findings.md)

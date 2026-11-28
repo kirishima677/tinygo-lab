@@ -1,6 +1,6 @@
 # ファイル一覧
 
-現在の管理対象候補: 163ファイル（追加調査を含む）。buildと.gitは除外。
+現在の管理対象候補: 171ファイル。buildと.gitは除外。
 
 - [.editorconfig](../.editorconfig)
 - [.gitignore](../.gitignore)
@@ -118,6 +118,8 @@
 - [examples/README.md](../examples/README.md)
 - [experiments/README.md](../experiments/README.md)
 - [experiments/bounds-check/README.md](../experiments/bounds-check/README.md)
+- [experiments/bounds-check/input_host.go](../experiments/bounds-check/input_host.go)
+- [experiments/bounds-check/input_tinygo.go](../experiments/bounds-check/input_tinygo.go)
 - [experiments/bounds-check/main.go](../experiments/bounds-check/main.go)
 - [experiments/calling-conventions/README.md](../experiments/calling-conventions/README.md)
 - [experiments/compiler-optimization/README.md](../experiments/compiler-optimization/README.md)
@@ -141,10 +143,13 @@
 - [go.mod](../go.mod)
 - [reports/README.md](../reports/README.md)
 - [reports/architecture/README.md](../reports/architecture/README.md)
+- [reports/architecture/cross-architecture.md](../reports/architecture/cross-architecture.md)
 - [reports/benchmarks/README.md](../reports/benchmarks/README.md)
 - [reports/benchmarks/initial-optimization.md](../reports/benchmarks/initial-optimization.md)
 - [reports/compiler/README.md](../reports/compiler/README.md)
+- [reports/compiler/bounds-check.md](../reports/compiler/bounds-check.md)
 - [reports/compiler/initial-analysis.md](../reports/compiler/initial-analysis.md)
+- [reports/compiler/learning-findings.md](../reports/compiler/learning-findings.md)
 - [reports/compiler/llvm-compatibility.md](../reports/compiler/llvm-compatibility.md)
 - [reports/environment/README.md](../reports/environment/README.md)
 - [reports/environment/initial-environment.md](../reports/environment/initial-environment.md)
@@ -152,6 +157,9 @@
 - [reports/hardware/README.md](../reports/hardware/README.md)
 - [reports/initial-setup.md](../reports/initial-setup.md)
 - [reports/memory/README.md](../reports/memory/README.md)
+- [reports/memory/escape-analysis.md](../reports/memory/escape-analysis.md)
+- [reports/memory/memory-layout.md](../reports/memory/memory-layout.md)
+- [reports/open-issues.md](../reports/open-issues.md)
 - [scripts/README.md](../scripts/README.md)
 - [scripts/build.sh](../scripts/build.sh)
 - [scripts/cached-build.sh](../scripts/cached-build.sh)

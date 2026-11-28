@@ -14,3 +14,7 @@
 根拠の区分: この章の一般説明は仕様・公式資料に基づく。版依存のローカル確認は明記した範囲に限定し、実行結果は[初期検証](../reports/initial-setup.md)を参照する。
 
 [資料索引](README.md) / [参考資料](references.md) / [用語集](glossary.md)
+
+## 観測結果から学ぶ
+
+[主要実験の考察](../reports/compiler/learning-findings.md)に、境界検査・脱出・配置・CPU比較の実データを整理した。DWARFは[保留課題](../reports/open-issues.md)として管理し、当面の学習を止める条件にしない。

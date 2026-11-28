@@ -9,5 +9,7 @@ make all TARGET=pico2 PKG=./experiments/memory-layout
 ```
 
 評価: 各設定のIR・シンボル・逆アセンブリ・サイズを対応付ける。関数が消失していればインライン化と定数伝播を区別し、ソース行数で性能を判断しない。
-メモリ配置のクロスビルドは実測値を出力しない。実行していないサイズはIRのdata layoutと定数からの解析として記録する。
+クロスビルドのサイズ値はIR定数からの解析であり、実機出力ではない。
 [実験テンプレート](../../templates/experiment.md)に条件と生データの場所を記録する。初期結果は[検証報告](../../reports/initial-setup.md)を参照。
+
+[観測結果と考察](../../reports/memory/memory-layout.md) / [主要実験一覧](../../reports/compiler/learning-findings.md)
