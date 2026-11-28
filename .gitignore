@@ -32,3 +32,13 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+
+# TinyGo Lab generated artifacts
+/build/
+.DS_Store
+*.swp
+*.swo
+/ssa.html
+__pycache__/
+.pytest_cache/
+# Intentional fixtures outside build remain trackable.
